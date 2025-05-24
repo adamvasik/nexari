@@ -16,3 +16,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+/target/
+Cargo.lock
+.vscode
+.logs

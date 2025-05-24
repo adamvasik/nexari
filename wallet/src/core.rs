@@ -53,9 +53,7 @@ impl Recipient {
     pub fn load(&self) -> Result<LoadedRecipient> {
         debug!("Loading recipient key from: {:?}", self.key);
         let key = PublicKey::load_from_file(&self.key)?;
-        Ok(LoadedRecipient {
-            key,
-        })
+        Ok(LoadedRecipient { key })
     }
 }
 
@@ -93,6 +91,7 @@ pub struct Config {
 struct UtxoStore {
     my_keys: Vec<LoadedKey>,
     utxos: Arc<SkipMap<PublicKey, Vec<(bool, TransactionOutput)>>>,
+    utxos: Arc<SkipMap<PublicKey, Vec<(bool, TransactionOutput)>>>,
 }
 
 impl UtxoStore {
@@ -101,11 +100,13 @@ impl UtxoStore {
         UtxoStore {
             my_keys: Vec::new(),
             utxos: Arc::new(SkipMap::new()),
+            utxos: Arc::new(SkipMap::new()),
         }
     }
 
     /// Adds a loaded key pair to the store.
     fn add_key(&mut self, key: LoadedKey) {
+        debug!("Adding key to UtxoStore: {:?}", key.public);
         debug!("Adding key to UtxoStore: {:?}", key.public);
         self.my_keys.push(key);
     }
@@ -139,6 +140,7 @@ impl Core {
             config,
             utxos,
             tx_sender,
+            stream: Mutex::new(stream),
             stream: Mutex::new(stream),
         }
     }
@@ -189,7 +191,9 @@ impl Core {
             if let Message::UTXOs(utxos) = Message::receive_async(&mut *locked_stream).await? {
                 drop(locked_stream); // Release lock as soon as possible
                 debug!("Received {} UTXOs for key: {:?}", utxos.len(), key.public);
-                self.utxos.utxos.insert(key.public.clone(), utxos.into_iter().map(|(output, marked)| (marked, output)).collect());
+                self.utxos
+                    .utxos
+                    .insert(key.public.clone(), utxos.into_iter().map(|(output, marked)| (marked, output)).collect());
             } else {
                 error!("Unexpected response from node while fetching UTXOs for key: {:?}", key.public);
                 return Err(anyhow::anyhow!("Unexpected response from node"));
@@ -213,7 +217,7 @@ impl Core {
         let message = Message::SubmitTransaction(transaction);
         message.send_async(&mut *self.stream.lock().await).await?;
         info!("Transaction sent successfully");
-        Ok(())     
+        Ok(())
     }
 
     /// Creates a transaction and sends it asynchronously via the `tx_sender`.
@@ -334,6 +338,7 @@ impl Core {
         let mut outputs = vec![TransactionOutput {
             value: amount,
             unique_id: uuid::Uuid::new_v4(),
+            pubkey: recipient.clone(),
             pubkey: recipient.clone(),
         }];
 

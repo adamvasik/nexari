@@ -1,5 +1,5 @@
-use std::env;
 use lib::{crypto::PrivateKey, utils::Saveable};
+use std::env;
 
 fn main() {
     let name = env::args().nth(1).expect("Please provide a name");

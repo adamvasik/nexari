@@ -196,6 +196,7 @@ mod ecdsa_signkey_serde {
     use super::*;
     use serde::Deserialize;
 
+    /// Serializes a `SigningKey` into bytes.
     pub fn serialize<S>(
         key: &EcdsaOldSigningKey<Secp256k1>,
         serializer: S,
@@ -206,6 +207,7 @@ mod ecdsa_signkey_serde {
         serializer.serialize_bytes(&key.to_bytes())
     }
 
+    /// Deserializes a `SigningKey` from bytes.
     pub fn deserialize<'de, D>(
         deserializer: D,
     ) -> Result<EcdsaOldSigningKey<Secp256k1>, D::Error>
@@ -227,6 +229,7 @@ impl Saveable for EcdsaPrivateKey {
         })
     }
 
+    /// Saves a private key to a writer.
     fn save<O: Write>(&self, writer: O) -> IoResult<()> {
         ciborium::ser::into_writer(self, writer).map_err(|e| {
             IoError::new(
@@ -234,6 +237,74 @@ impl Saveable for EcdsaPrivateKey {
             )
         })?;
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::sha256::Hash;
+
+    #[test]
+    fn test_key_generation() {
+        let private_key = PrivateKey::new_key();
+        let public_key = private_key.public_key();
+        assert_ne!(private_key.0.to_bytes().as_slice(), public_key.0.to_encoded_point(true).as_bytes());
+    }
+
+    #[test]
+    fn test_signature_sign_verify() {
+        let private_key = PrivateKey::new_key();
+        let public_key = private_key.public_key();
+        let data = "test data";
+        let hash = Hash::new(&data);
+
+        let signature = Signature::sign_output(&hash, &private_key);
+        assert!(signature.verify(&hash, &public_key));
+    }
+
+    #[test]
+    fn test_signature_invalid_key() {
+        let private_key1 = PrivateKey::new_key();
+        let private_key2 = PrivateKey::new_key();
+        let public_key2 = private_key2.public_key();
+        let data = "test data";
+        let hash = Hash::new(&data);
+
+        let signature = Signature::sign_output(&hash, &private_key1);
+        assert!(!signature.verify(&hash, &public_key2));
+    }
+
+    #[test]
+    fn test_signature_tampered_message() {
+        let private_key = PrivateKey::new_key();
+        let public_key = private_key.public_key();
+        let data1 = "test data 1";
+        let data2 = "test data 2";
+        let hash1 = Hash::new(&data1);
+        let hash2 = Hash::new(&data2);
+
+        let signature = Signature::sign_output(&hash1, &private_key);
+        assert!(!signature.verify(&hash2, &public_key));
+    }
+
+    #[test]
+    fn test_save_load_private_key() {
+        let private_key = PrivateKey::new_key();
+        let mut buffer = Vec::new();
+        private_key.save(&mut buffer).unwrap();
+        let loaded_private_key = PrivateKey::load(&buffer[..]).unwrap();
+        assert_eq!(private_key.0.to_bytes(), loaded_private_key.0.to_bytes());
+    }
+
+    #[test]
+    fn test_save_load_public_key() {
+        let private_key = PrivateKey::new_key();
+        let public_key = private_key.public_key();
+        let mut buffer = Vec::new();
+        public_key.save(&mut buffer).unwrap();
+        let loaded_public_key = PublicKey::load(&buffer[..]).unwrap();
+        assert_eq!(public_key, loaded_public_key);
     }
 }
 
@@ -251,6 +322,7 @@ impl Saveable for EcdsaPublicKey {
         Ok(EcdsaPublicKey(public_key))
     }
 
+    /// Saves a public key to a writer.
     fn save<O: Write>(&self, mut writer: O) -> IoResult<()> {
         let s = self.0.to_public_key_pem(Default::default()).map_err(|e| {
             IoError::new(IoErrorKind::InvalidData, format!("Failed to serialize EcdsaPublicKey to PEM: {}", e))

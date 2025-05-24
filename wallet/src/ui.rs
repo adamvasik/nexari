@@ -1,5 +1,5 @@
 use crate::core::Core;
-use anyhow::Result;
+use anyhow::{Result, anyhow};
 use cursive::{
     event::{Event, Key},
     traits::*,
@@ -36,18 +36,18 @@ pub fn run_ui(core: Arc<Core>, balance_content: TextContent) -> Result<()> {
 fn setup_siv(siv: &mut Cursive, core: Arc<Core>, balance_content: TextContent) {
     siv.set_autorefresh(true);
     siv.set_fps(30);
-    siv.set_window_title("BTC wallet".to_string());
+    siv.set_window_title("BTC Wallet");
     siv.add_global_callback('q', |s| {
         info!("Quit command received");
-        s.quit()
+        s.quit();
     });
     setup_menubar(siv, core.clone());
     setup_layout(siv, core, balance_content);
-    siv.add_global_callback(Event::Key(Key::Esc), |siv| siv.select_menubar());
+    siv.add_global_callback(Event::Key(Key::Esc), |s| s.select_menubar());
     siv.select_menubar();
 }
 
-fn setup_menubar(siv: &mut Cirsive, core: Arc<Core>) {
+fn setup_menubar(siv: &mut Cursive, core: Arc<Core>) {
     siv.menubar()
         .add_leaf("Send", move |s| show_send_transaction(s, core.clone()))
         .add_leaf("Quit", |s| s.quit());
@@ -57,7 +57,7 @@ fn setup_menubar(siv: &mut Cirsive, core: Arc<Core>) {
 fn setup_layout(siv: &mut Cursive, core: Arc<Core>, balance_content: TextContent) {
     let instruction = TextView::new("Press Escape to select the top menu");
     let balance_panel = Panel::new(TextView::new_with_content(balance_content)).title("Balance");
-    let info_layout = create_info_layout(&core);
+    let info_layout = create_info_layout(core);
     let layout = LinearLayout::vertical()
         .child(instruction)
         .child(balance_panel)
@@ -75,7 +75,7 @@ fn create_info_layout(core: &Arc<Core>) -> LinearLayout {
         .collect::<Vec<String>>()
         .join("\n");
     info_layout.add_child(ResizedView::with_full_width(
-        Panel::new(TextView::new(keys_content)).title("Your keys"),
+        Panel::new(TextView::new(keys_content)).title("Your Keys"),
     ));
     let contacts_content = core
         .config
@@ -96,12 +96,12 @@ fn show_send_transaction(s: &mut Cursive, core: Arc<Core>) {
     s.add_layer(
         Dialog::around(create_transaction_layout(unit.clone()))
             .title("Send Transaction")
-            .button("Send", move |siv| {
-                send_transaction(siv, core.clone(), *unit.lock().unwrap())
+            .button("Send", move |s| {
+                send_transaction(s, core.clone(), unit.clone());
             })
-            .button("Cancel", |siv| {
+            .button("Cancel", |s| {
                 debug!("Transaction cancelled");
-                siv.pop_layer();
+                s.pop_layer();
             }),
     );
 }
@@ -136,24 +136,36 @@ fn switch_unit(s: &mut Cursive, unit: Arc<Mutex<Unit>>) {
     });
 }
 
-fn send_transaction(s: &mut Cursive, core: Arc<Core>, unit: Unit) {
+fn send_transaction(s: &mut Cursive, core: Arc<Core>, unit: Arc<Mutex<Unit>>) {
     debug!("Send button pressed");
     let recipient = s
         .call_on_name("recipient", |view: &mut EditView| view.get_content())
-        .unwrap();
-    let amount: f64 = s
+        .unwrap_or_default();
+    let amount_str = s
         .call_on_name("amount", |view: &mut EditView| view.get_content())
-        .unwrap()
-        .parse()
-        .unwrap_or(0.0);
-    let amount_sats = convert_amount(amount, unit, Unit::Sats) as u64;
-    info!(
-        "Attempting to send transcation to {} for {} satoshis",
-        recipient, amount_sats
-    );
-    match core.send_transaction_async(recipient.as_str(), amount_sats) {
+        .unwrap_or_default();
+
+    if recipient.is_empty() {
+        show_error_dialog(s, "Recipient address is required");
+        return;
+    }
+
+    let amount = match amount_str.parse::<f64>() {
+        Ok(v) if v > 0.0 => v,
+        _ => {
+            show_error_dialog(s, "Invalid amount");
+            return;
+        }
+    };
+
+    let unit = unit.lock().unwrap();
+    let amount_sats = convert_amount(amount, *unit, Unit::Sats) as u64;
+    
+    info!("Attempting to send transaction to {} for {} satoshis", recipient, amount_sats);
+    
+    match core.send_transaction_async(&recipient, amount_sats) {
         Ok(_) => show_success_dialog(s),
-        Err => show_error_dialog(s, e),
+        Err(e) => show_error_dialog(s, &e),
     }
 }
 
@@ -170,7 +182,7 @@ fn show_success_dialog(s: &mut Cursive) {
     );
 }
 
-fn show_error_dialog(s: &mut Cursive, error: impl std::fmt::Display) {
+fn show_error_dialog(s: &mut Cursive, error: &impl std::fmt::Display) {
     error!("Failed to send transaction: {}", error);
     s.add_layer(
         Dialog::text(format!("Failed to send transaction: {}", error))
