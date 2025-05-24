@@ -1,0 +1,12 @@
+C:\Users\adamv\Desktop\nexari\target\debug\deps\libspki-8213b4118000b14a.rmeta: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\algorithm.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\error.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\spki.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\traits.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\../README.md
+
+C:\Users\adamv\Desktop\nexari\target\debug\deps\libspki-8213b4118000b14a.rlib: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\algorithm.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\error.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\spki.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\traits.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\../README.md
+
+C:\Users\adamv\Desktop\nexari\target\debug\deps\spki-8213b4118000b14a.d: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\algorithm.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\error.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\spki.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\traits.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\../README.md
+
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\lib.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\algorithm.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\error.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\spki.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\traits.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\spki-0.7.3\src\../README.md:

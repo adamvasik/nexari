@@ -1,0 +1,12 @@
+C:\Users\adamv\Desktop\nexari\target\debug\deps\libecdsa-4c6f89133f5b3493.rmeta: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\normalized.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\recovery.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\der.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\hazmat.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\signing.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\verifying.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\../README.md
+
+C:\Users\adamv\Desktop\nexari\target\debug\deps\ecdsa-4c6f89133f5b3493.d: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\normalized.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\recovery.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\der.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\hazmat.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\signing.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\verifying.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\../README.md
+
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\lib.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\normalized.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\recovery.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\der.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\hazmat.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\signing.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\verifying.rs:
+C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\ecdsa-0.16.9\src\../README.md:
