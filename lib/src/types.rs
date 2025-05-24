@@ -1,3 +1,5 @@
+//! This module re-exports the core data types used in the Bitcoin library.
+
 mod block;
 mod blockchain;
 mod transaction;

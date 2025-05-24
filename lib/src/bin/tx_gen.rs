@@ -1,6 +1,10 @@
-use lib::{crypto::PrivateKey, types::{Transaction, TransactionOutput}, utils::Saveable,};
-use uuid::Uuid;
+se lib::{
+    crypto::PrivateKey,
+    types::{Transaction, TransactionOutput},
+    utils::Saveable,
+};
 use std::{env, process::exit};
+use uuid::Uuid;
 
 fn main() {
     let path = if let Some(arg) = env::args().nth(1) {
@@ -15,8 +19,10 @@ fn main() {
         vec![TransactionOutput {
             unique_id: Uuid::new_v4(),
             value: lib::INITIAL_REWARD * 10u64.pow(8),
-            pubkey: private_key.public_key()
-        }]
+            pubkey: private_key.public_key(),
+        }],
     );
-    transaction.save_to_file(path).expect("Failed to save transaction");
+    transaction
+        .save_to_file(path)
+        .expect("Failed to save transaction");
 }
