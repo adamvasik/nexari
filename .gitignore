@@ -1,19 +1,18 @@
+# Ignore the target directory (build output)
+target/
 
-/target/
+# Ignore Cargo.lock in libraries (comment out if this is a binary app and you want to commit it)
+# Cargo.lock
 
-
-**/Cargo.lock
-
-
+# Ignore Rust build artifacts
 **/*.rlib
 
-
+# IDE folders
 .vscode/
 
-
+# OS-specific files
 .DS_Store
 Thumbs.db
 
-
-/*.log
-
+# Logs
+*.log
