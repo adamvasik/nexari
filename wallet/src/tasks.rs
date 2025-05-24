@@ -1,3 +1,8 @@
+//! This module defines background tasks for the wallet application.
+//! These tasks handle operations like periodically fetching UTXOs,
+//! processing outgoing transactions, updating the UI with balance information,
+//! and running the main UI loop.
+
 use cursive::views::TextContent;
 use tokio::{task::JoinHandle, time::{self, Duration}};
 use tracing::*;
@@ -5,12 +10,23 @@ use std::sync::Arc;
 use lib::types::Transaction;
 use crate::{core::Core, ui::run_ui, util::big_mode_btc};
 
-
+/// Periodically fetches UTXOs from the network.
+///
+/// This task runs in a loop, triggering a fetch operation at a defined interval.
+///
+/// # Arguments
+///
+/// * `core` - An `Arc` wrapped `Core` instance for accessing wallet functionalities.
+///
+/// # Returns
+///
+/// A `JoinHandle` for the spawned Tokio task.
 pub async fn update_utxos(core:Arc<Core>) -> JoinHandle<()> {
     tokio::spawn(async move {
         let mut interval = time::interval(Duration::from_secs(20));
         loop {
             interval.tick().await;
+            info!("Periodically fetching UTXOs");
             if let Err(e) = core.fetch_utxos().await {
                 error!("Failed to update UTXOs: {}", e);
             }
@@ -18,9 +34,22 @@ pub async fn update_utxos(core:Arc<Core>) -> JoinHandle<()> {
     })
 }
 
+/// Handles outgoing transactions received from a channel.
+///
+/// This task listens on a channel for new transactions and sends them to the network.
+///
+/// # Arguments
+///
+/// * `rx` - An asynchronous receiver channel for `Transaction` objects.
+/// * `core` - An `Arc` wrapped `Core` instance for sending transactions.
+///
+/// # Returns
+///
+/// A `JoinHandle` for the spawned Tokio task.
 pub async fn handle_transactions(rx: kanal::AsyncReceiver<Transaction>, core: Arc<Core>) -> JoinHandle<()> {
     tokio::spawn(async move {
         while let Ok(transaction) = rx.recv().await {
+            info!("Received transaction to send: {:?}", transaction.hash_hex());
             if let Err(e) = core.send_transaction(transaction).await {
                 error!("Failed to send transaction: {}", e);
             }
@@ -28,20 +57,40 @@ pub async fn handle_transactions(rx: kanal::AsyncReceiver<Transaction>, core: Ar
     })
 }
 
+/// Runs the user interface in a blocking Tokio task.
+///
+/// # Arguments
+///
+/// * `core` - An `Arc` wrapped `Core` instance, passed to the UI.
+/// * `balance_content` - `TextContent` for updating the balance display in the UI.
+///
+/// # Returns
+///
+/// A `JoinHandle` for the spawned Tokio task.
 pub async fn ui_task(core: Arc<Core>, balance_content:TextContent) -> JoinHandle<()> {
     tokio::task::spawn_blocking(move || {
-        info!("Running UI");
+        info!("Spawning UI task");
         if let Err(e) = run_ui(core, balance_content) {
-            eprintln!("UI ended with error: {e}");
+            eprintln!("UI task ended with error: {e}");
         };
     })
 }
 
+/// Periodically updates the balance display in the UI.
+///
+/// # Arguments
+///
+/// * `core` - An `Arc` wrapped `Core` instance for getting the current balance.
+/// * `balance_content` - `TextContent` to update with the formatted balance.
+///
+/// # Returns
+///
+/// A `JoinHandle` for the spawned Tokio task.
 pub async fn update_balance(core: Arc<Core>, balance_content: TextContent) -> JoinHandle<()> {
     tokio::spawn(async move {
         loop {
             tokio::time::sleep(Duration::from_millis(500)).await;
-            info!("updating balance string");
+            debug!("Updating balance display string");
             balance_content.set_content(big_mode_btc(&core));
         }
     })

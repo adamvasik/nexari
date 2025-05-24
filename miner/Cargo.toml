@@ -9,3 +9,12 @@ tokio = { version = "1.40.0", features = ["full"] }
 anyhow = "1.0.86"
 clap = { version = "4.5.8", features = ["derive"]}
 flume = "0.11.0"
+rayon = "1.10.0" 
+num_cpus = "1.16.0"
+opencl3 = { version = "0.9", optional = true }
+cust = { version = "0.3", optional = true }
+
+[features]
+default = []
+opencl = ["dep:opencl3"]
+cuda = ["dep:cust"]

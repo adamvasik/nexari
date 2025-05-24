@@ -18,3 +18,9 @@ thiserror = "1.0.63"
 tokio = { version = "1.40.0", features = ["net"] }
 uint = "0.9.5"
 uuid = { version = "1.10.0", features = ["v4", "serde"] }
+ed25519-dalek = "2"
+rand_core = { version = "0.6", features = ["std"] }
+# rand is already present, ensure it's compatible (0.8.x is fine for ed25519-dalek 2.x)
+
+[dev-dependencies]
+tempfile = "3"

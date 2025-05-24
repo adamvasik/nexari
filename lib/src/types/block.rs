@@ -196,20 +196,47 @@ impl BlockHeader {
         Hash::hash(self)
     }
 
-    pub fn mine(&mut self, steps: usize) -> bool {
-        if self.hash().match_target(self.target) {
-            return true;
-        }
+    /// Checks if a given nonce produces a hash below the target for this block header.
+    /// This method is side-effect-free on `self`.
+    pub fn check_nonce(&self, nonce_to_check: u64) -> bool {
+        let mut header_clone = self.clone();
+        header_clone.nonce = nonce_to_check;
+        // Note: The `hash` field in `header_clone` is not updated here,
+        // as `Hash::hash(&header_clone)` calculates based on current fields.
+        // The final hash update is done only when a valid nonce is confirmed.
+        let current_hash = header_clone.hash(); // Calculates hash based on header_clone's current state
+        current_hash.match_target(self.target)
+    }
+    
+    /// Attempts to find a nonce that satisfies the target difficulty for a limited number of steps.
+    /// This method is primarily for single-threaded mining or testing.
+    /// The parallel miner uses `check_nonce` logic directly.
+    pub fn mine(&mut self, max_attempts: u64) -> bool {
+        // It's important that self.hash is correctly set if a nonce is found.
+        // The original logic updated self.nonce and then checked self.hash().
+        // self.hash() needs to be called on the version of the header with the new nonce.
 
-        for _ in 0..steps {
-            if let Some(new_nonce) = self.nonce.checked_add(1) {
+        for i in 0..max_attempts {
+            let nonce_to_try;
+            if i == 0 && self.nonce == 0 { // Start with current nonce if it's 0, or first attempt
+                nonce_to_try = self.nonce;
+            } else if let Some(new_nonce) = self.nonce.checked_add(1) {
                 self.nonce = new_nonce;
-            } else {
+                nonce_to_try = new_nonce;
+            } else { // Nonce overflow
                 self.nonce = 0;
-                self.timestamp = Utc::now()
+                self.timestamp = Utc::now(); // Update timestamp on nonce overflow
+                nonce_to_try = self.nonce;
             }
-
-            if self.hash().match_target(self.target) {
+            
+            if self.check_nonce(nonce_to_try) {
+                // Nonce found, update self to reflect this valid state
+                self.nonce = nonce_to_try; 
+                // self.hash = self.hash(); // Update the hash field if it exists and is used. 
+                                          // Assuming BlockHeader itself doesn't store its own hash directly,
+                                          // but it's calculated on demand.
+                                          // If BlockHeader has a `hash: Hash` field that needs to be set,
+                                          // it should be: self.hash = self.hash();
                 return true;
             }
         }
