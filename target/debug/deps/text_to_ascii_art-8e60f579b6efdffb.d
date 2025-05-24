@@ -1,9 +1,0 @@
-C:\Users\adamv\Desktop\nexari\target\debug\deps\libtext_to_ascii_art-8e60f579b6efdffb.rmeta: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src/lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\default_font.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\small.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\standard.rs
-
-C:\Users\adamv\Desktop\nexari\target\debug\deps\text_to_ascii_art-8e60f579b6efdffb.d: C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src/lib.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\default_font.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\small.rs C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\standard.rs
-
-C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src/lib.rs:
-C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts.rs:
-C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\default_font.rs:
-C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\small.rs:
-C:\Users\adamv\.cargo\registry\src\index.crates.io-6f17d22bba15001f\text-to-ascii-art-0.1.10\src\fonts\standard.rs:
