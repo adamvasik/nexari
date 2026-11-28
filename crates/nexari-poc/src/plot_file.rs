@@ -284,9 +284,7 @@ impl PlotFile {
             .map_err(|e| PocError::Io(e.to_string()))?;
 
         let mut best: Option<ScanMatch> = None;
-        for (i, chunk) in row.chunks_exact(SCOOP_SIZE_BYTES).enumerate() {
-            let mut scoop = [0u8; SCOOP_SIZE_BYTES];
-            scoop.copy_from_slice(chunk);
+        for (i, &scoop) in row.as_chunks::<SCOOP_SIZE_BYTES>().0.iter().enumerate() {
             let quality = compute_quality(generation_signature, &scoop);
             let effective_deadline =
                 compute_effective_deadline(quality, base_target, commitment_bps)?;

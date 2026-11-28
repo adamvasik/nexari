@@ -89,7 +89,7 @@ fn compile_and_execute_nexlang_p2pkh_with_debugger() {
         },
     );
     assert!(trace.outcome.is_ok());
-    assert!(!trace.steps.is_empty());
+    assert_ne!(trace.steps, Vec::new());
 }
 
 #[test]
@@ -123,7 +123,7 @@ fn compile_and_execute_nexlang_vault_and_covenant() {
     assert!(contract.branches[0].analysis.uses_introspection);
 
     let disasm = disassemble_script(&contract.branches[0].script).expect("disassemble");
-    assert!(!disasm.is_empty());
+    assert_ne!(disasm, Vec::<String>::new());
     let report = analyze_script(&contract.branches[1].script).expect("analyze");
     assert!(report.checks_signatures);
 

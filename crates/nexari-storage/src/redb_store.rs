@@ -658,6 +658,6 @@ mod tests {
             reopened.get_utxos_by_script(&script_a).unwrap(),
             vec![(cb0_outpoint, cb0_utxo)]
         );
-        assert!(reopened.get_utxos_by_script(&script_b).unwrap().is_empty());
+        assert_eq!(reopened.get_utxos_by_script(&script_b).unwrap(), Vec::new());
     }
 }

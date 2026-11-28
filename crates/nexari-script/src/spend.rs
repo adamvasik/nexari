@@ -139,10 +139,9 @@ fn verify_script_path(
     if !packed_path.len().is_multiple_of(32) {
         return Err(ScriptError::InvalidWitness);
     }
-    let mut merkle_path = Vec::with_capacity(packed_path.len() / 32);
-    for chunk in packed_path.chunks_exact(32) {
-        let mut arr = [0u8; 32];
-        arr.copy_from_slice(chunk);
+    let (path_chunks, _) = packed_path.as_chunks::<32>();
+    let mut merkle_path = Vec::with_capacity(path_chunks.len());
+    for &arr in path_chunks {
         merkle_path.push(Hash256::from_bytes(arr));
     }
 

@@ -37,7 +37,7 @@ pub fn generate_nonce(plot_id: PlotId, nonce: u64) -> Box<[u8; NONCE_SIZE_BYTES]
     final_hasher.update(seed.as_bytes());
     let final_mask = *final_hasher.finalize().as_bytes();
 
-    for chunk in raw.chunks_exact_mut(HASH_SIZE) {
+    for chunk in raw.as_chunks_mut::<HASH_SIZE>().0 {
         for (byte, mask) in chunk.iter_mut().zip(final_mask.iter()) {
             *byte ^= *mask;
         }
