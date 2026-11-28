@@ -1,0 +1,32 @@
+# Build outputs
+/target/
+**/*.rlib
+
+# PoC Plot, Keystore, & Node Data files
+*.plot
+*.redb
+*.nex
+data/
+data-mainnet/
+data-testnet/
+devnet-data/
+mempool.dat
+
+# Fuzzing outputs
+fuzz/target/
+fuzz/artifacts/
+fuzz/corpus/
+
+# TypeScript SDK
+sdk/typescript/node_modules/
+sdk/typescript/dist/
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs & Environment
+*.log
+.logs
+.env

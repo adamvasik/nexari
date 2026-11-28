@@ -1,0 +1,43 @@
+name: Nexari v2 CI
+
+on:
+  push:
+    branches: ["main", "master", "nexari/*"]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-workspace:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Check all targets
+        run: cargo check --workspace --all-targets
+      - name: Run workspace test suite
+        run: cargo test --workspace
+      - name: Enforce clippy pedantic
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Compile benchmarks
+        run: cargo bench --workspace --no-run
+
+  typescript-sdk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run TypeScript SDK tests
+        working-directory: sdk/typescript
+        run: npm test

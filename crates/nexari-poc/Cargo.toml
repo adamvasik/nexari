@@ -1,0 +1,27 @@
+[package]
+name = "nexari-poc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "NexPoC NexPlot v1 memory-hard plotting, scoop I/O, and ASERT/EMA difficulty retargeting (NIP-002)."
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+nexari-primitives.workspace = true
+rayon.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+tempfile.workspace = true
+
+[[bench]]
+name = "poc_bench"
+harness = false

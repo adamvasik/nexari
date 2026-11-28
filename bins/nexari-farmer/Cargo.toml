@@ -1,0 +1,27 @@
+[package]
+name = "nexari-farmer"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Nexari v2 low-power Proof-of-Capacity disk scanner and farmer."
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+hex.workspace = true
+nexari-crypto.workspace = true
+nexari-poc.workspace = true
+nexari-primitives.workspace = true
+nexari-rpc.workspace = true
+nexari-script.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

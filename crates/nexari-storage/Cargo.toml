@@ -1,0 +1,21 @@
+[package]
+name = "nexari-storage"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Persistent ACID redb storage for headers, blocks, UTXO set, script index, and undo blocks."
+
+[lints]
+workspace = true
+
+[dependencies]
+nexari-primitives.workspace = true
+redb.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

@@ -1,0 +1,24 @@
+[package]
+name = "nexari-mempool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Unified CPFP/RBF transaction mempool with orphan resolution and atomic persistence."
+
+[lints]
+workspace = true
+
+[dependencies]
+nexari-consensus.workspace = true
+nexari-primitives.workspace = true
+nexari-storage.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+nexari-crypto.workspace = true
+nexari-script.workspace = true
+tempfile.workspace = true

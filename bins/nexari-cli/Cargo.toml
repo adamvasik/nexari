@@ -1,0 +1,31 @@
+[package]
+name = "nexari-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Developer CLI for Nexari v2 (network-info, emission, hash-domain, RPC, NexLang, and local devnet)."
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+hex.workspace = true
+nexari-consensus.workspace = true
+nexari-crypto.workspace = true
+nexari-mempool.workspace = true
+nexari-p2p.workspace = true
+nexari-poc.workspace = true
+nexari-primitives.workspace = true
+nexari-rpc.workspace = true
+nexari-script.workspace = true
+nexari-storage.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,23 @@
+[package]
+name = "nexari-primitives"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Canonical binary codec, domain-separated hashing, addresses, transactions, blocks, and core primitives for Nexari v2."
+
+[lints]
+workspace = true
+
+[dependencies]
+bech32.workspace = true
+blake3.workspace = true
+hex.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+serde_json.workspace = true

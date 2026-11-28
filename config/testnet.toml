@@ -1,0 +1,7 @@
+# Nexari v2 Public Incentivized Testnet Configuration
+network = "testnet"
+data_dir = "./data-testnet"
+p2p_port = 29333
+rpc_bind = "127.0.0.1:29332"
+enable_metrics = true
+bootstrap_peers = []

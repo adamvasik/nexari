@@ -1,0 +1,120 @@
+{
+  "compact_size_valid": [
+    {
+      "value": 0,
+      "hex": "00"
+    },
+    {
+      "value": 252,
+      "hex": "fc"
+    },
+    {
+      "value": 253,
+      "hex": "fdfd00"
+    },
+    {
+      "value": 65535,
+      "hex": "fdffff"
+    },
+    {
+      "value": 65536,
+      "hex": "fe00000100"
+    },
+    {
+      "value": 4294967295,
+      "hex": "feffffffff"
+    },
+    {
+      "value": 4294967296,
+      "hex": "ff0000000001000000"
+    },
+    {
+      "value": 18446744073709551615,
+      "hex": "ffffffffffffffffff"
+    }
+  ],
+  "compact_size_invalid": [
+    {
+      "hex": "fdfc00",
+      "expected_error": "NonCanonicalCompactSize",
+      "reason": "value 252 encoded with 0xFD 3-byte form"
+    },
+    {
+      "hex": "feffff0000",
+      "expected_error": "NonCanonicalCompactSize",
+      "reason": "value 65535 encoded with 0xFE 5-byte form"
+    },
+    {
+      "hex": "ffffffff0000000000",
+      "expected_error": "NonCanonicalCompactSize",
+      "reason": "value 4294967295 encoded with 0xFF 9-byte form"
+    },
+    {
+      "hex": "fd01",
+      "expected_error": "UnexpectedEof",
+      "reason": "truncated 0xFD payload"
+    },
+    {
+      "hex": "01ff",
+      "expected_error": "TrailingBytes",
+      "reason": "trailing byte after 1-byte CompactSize"
+    }
+  ],
+  "domain_hashes": [
+    {
+      "domain": "nexari.txid.v1",
+      "payload_hex": "",
+      "expected_digest_hex": "c1947243beef199fbb51b2d86b203991c82731f658014c3d996693eda9fffd7d"
+    },
+    {
+      "domain": "nexari.txid.v1",
+      "payload_hex": "6e6578617269",
+      "expected_digest_hex": "8c67bde91dedf8cf0e80e7659b24539be1fe7f06eb9dccd8c164d229b2f5de01"
+    },
+    {
+      "domain": "nexari.wtxid.v1",
+      "payload_hex": "6e6578617269",
+      "expected_digest_hex": "4c32d2fed920e2ecc63dcbe7baa65f274444c8d5e72fa7d726c9aa569bee281b"
+    },
+    {
+      "domain": "nexari.header.v1",
+      "payload_hex": "01020304",
+      "expected_digest_hex": "bec7d9d6ba4185c7d7ae366e16b91e3b02d762743cc3db45befe1007cd6da0e6"
+    },
+    {
+      "domain": "nexari.merkle.leaf.v1",
+      "payload_hex": "616263",
+      "expected_digest_hex": "63526c3c8329acdb33a1a1ad000cc5d209a4ff0faa054859bae055e78d4d38e8"
+    },
+    {
+      "domain": "nexari.merkle.node.v1",
+      "payload_hex": "616263",
+      "expected_digest_hex": "e2398493e6bed1e192952df33c6cdd0a92df37a6297cedf8217859082bb1f71f"
+    },
+    {
+      "domain": "nexari.sighash.v1",
+      "payload_hex": "616263",
+      "expected_digest_hex": "501d8caca0c639f27cf852e422a0ee58dd7cdadb18246f4f5c6dbb61acf44068"
+    },
+    {
+      "domain": "nexari.plot.id.v1",
+      "payload_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected_digest_hex": "1410bf05281788c08f9f4aa505c65692ec9b7cc02cc7b493348d40c07146a770"
+    },
+    {
+      "domain": "nexari.plot.nonce.v1",
+      "payload_hex": "0000000000000000",
+      "expected_digest_hex": "95bda8e4955535e7866b3966a60182426723015026b9b073113e3638a10ed27d"
+    },
+    {
+      "domain": "nexari.poc.challenge.v1",
+      "payload_hex": "0000000000000000",
+      "expected_digest_hex": "5050ef051cc99acd037532b1c4f14d205dc96532825b418c148793a7da967d72"
+    },
+    {
+      "domain": "nexari.poc.quality.v1",
+      "payload_hex": "deadbeef",
+      "expected_digest_hex": "85a3215a075fabfaae35e50b3ec01246e09c60aa66cf481d5dd2f316c9aa519b"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+[package]
+name = "nexari-pool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Reference Stratum-PoC mining pool server with PPLNS accounting and Prometheus metrics for Nexari v2."
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axum.workspace = true
+clap.workspace = true
+hex.workspace = true
+nexari-consensus.workspace = true
+nexari-poc.workspace = true
+nexari-primitives.workspace = true
+nexari-rpc.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+nexari-crypto.workspace = true

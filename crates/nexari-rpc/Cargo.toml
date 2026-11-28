@@ -1,0 +1,34 @@
+[package]
+name = "nexari-rpc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "JSON-RPC 2.0 server, WebSocket event stream, and Prometheus metrics for Nexari v2 (NIP-005)."
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+futures.workspace = true
+hex.workspace = true
+nexari-consensus.workspace = true
+nexari-crypto.workspace = true
+nexari-mempool.workspace = true
+nexari-poc.workspace = true
+nexari-primitives.workspace = true
+nexari-script.workspace = true
+nexari-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+nexari-p2p.workspace = true
+nexari-script.workspace = true
+reqwest.workspace = true

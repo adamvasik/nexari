@@ -1,0 +1,36 @@
+[package]
+name = "nexari-fuzz"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+nexari-primitives = { path = "../crates/nexari-primitives" }
+nexari-poc = { path = "../crates/nexari-poc" }
+nexari-p2p = { path = "../crates/nexari-p2p" }
+nexari-script = { path = "../crates/nexari-script" }
+
+[[bin]]
+name = "decode_tx"
+path = "fuzz_targets/decode_tx.rs"
+doc = false
+
+[[bin]]
+name = "decode_block_header"
+path = "fuzz_targets/decode_block_header.rs"
+doc = false
+
+[[bin]]
+name = "script_vm"
+path = "fuzz_targets/script_vm.rs"
+doc = false
+
+[[bin]]
+name = "poc_verify"
+path = "fuzz_targets/poc_verify.rs"
+doc = false

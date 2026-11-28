@@ -1,0 +1,25 @@
+[package]
+name = "nexari-timelord"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Nexari v2 Wesolowski class-group VDF timelord daemon."
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+hex.workspace = true
+nexari-crypto.workspace = true
+nexari-primitives.workspace = true
+nexari-rpc.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

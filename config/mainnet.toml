@@ -1,0 +1,7 @@
+# Nexari v2 Mainnet Node Configuration
+network = "mainnet"
+data_dir = "./data-mainnet"
+p2p_port = 19333
+rpc_bind = "127.0.0.1:19332"
+enable_metrics = true
+bootstrap_peers = []

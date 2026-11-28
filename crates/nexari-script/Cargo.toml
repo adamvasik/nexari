@@ -1,0 +1,28 @@
+[package]
+name = "nexari-script"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "NexScript metered eUTXO VM, sighash, Taproot/MAST spend verifier, and covenant templates (NIP-004)."
+
+[lints]
+workspace = true
+
+[dependencies]
+blake3.workspace = true
+hex.workspace = true
+nexari-crypto.workspace = true
+nexari-primitives.workspace = true
+serde.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+proptest.workspace = true
+
+[[bench]]
+name = "script_bench"
+harness = false
